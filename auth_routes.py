@@ -23,4 +23,5 @@ async def register(name: str, email:str, password:str):
     else:
         new_user = User(name,email,password)
         session.add(new_user)
+        session.commit()
         
