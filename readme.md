@@ -21,10 +21,13 @@ target_metadata = Base.metadata
 
 # Criar o ficheiro de migração
 alembic revision --autogenerate -m "nome_migracao"
+
 # Executar a migração
 alembic upgrade head
 
-# Dependencias
-# É uma função que retorna uma valor que vai ser passada como parametro
-# para outra função
+# Dependências
+# É uma função que retorna um valor que vai ser passada como parâmetro para outra funcão
 
+# Se der erro ao testar a password encriptada. Executar no terminal
+py -m pip uninstall passlib bcrypt
+py -m pip install passlib==1.7.4 bcrypt==4.0.1

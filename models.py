@@ -6,7 +6,7 @@ db = create_engine("sqlite:///pizzaria.db")
 
 class User(Base):
     __tablename__ = "users"
-    id = Column("id", Integer,primary_key=True, autoincrement=True)
+    id = Column("id", Integer, primary_key=True, autoincrement=True)
     name = Column("name", String, nullable=False)
     email = Column("email", String, nullable=False)
     password = Column("pass", String, nullable=False)
@@ -26,7 +26,7 @@ class User(Base):
 
 class Order(Base):
     __tablename__ = "orders"
-    id = Column("id", Integer,primary_key=True, autoincrement=True)
+    id = Column("id",Integer, primary_key=True, autoincrement=True)
     user = Column("user", ForeignKey("users.id"))
     status = Column("status", String, nullable=False)
     price = Column("price", Float, nullable=False)
@@ -41,7 +41,7 @@ class Order(Base):
 
 class OrderItems(Base):
     __tablename__ = "orders_items"
-    id = Column("id", Integer,primary_key=True, autoincrement=True)
+    id = Column("id",Integer,  primary_key=True, autoincrement=True)
     quantity = Column("qauntity", Integer)
     flavour = Column("flauver", String)
     size = Column("size", String)
@@ -56,7 +56,3 @@ class OrderItems(Base):
         self.size = size
         self.unit_price = unit_price
         self.order = order
-
-
-
-        
